@@ -1,6 +1,6 @@
 # Ruyi 包管理器英文译稿
 
-这 8 篇指南对应 [RuyiSDK 文档 PR #154](https://github.com/ruyisdk/docs/pull/154)。下表左侧链接到翻译时使用的中文原稿，右侧打开英文审阅稿。英文稿尚未向官网仓库提交 PR。
+这 8 篇指南对应 [RuyiSDK 文档 PR #154](https://github.com/ruyisdk/docs/pull/154)。下表左侧链接到翻译时使用的中文原稿，右侧打开英文审阅稿。
 
 ## 中英文对照
 
