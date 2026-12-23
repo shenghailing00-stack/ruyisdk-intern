@@ -36,7 +36,7 @@ Choose the method that best suits your environment and how you want to use `ruyi
 | Method | How it works | Pros and cons | Platform |
 | --- | --- | --- | --- |
 | [Run the installation script](./install.md#run-the-installation-script) | A shell script detects your platform and installs Ruyi. | One command installs Ruyi.<br />If installation fails, you may also need to troubleshoot the script. | Linux |
-| [Install a prebuilt binary manually](./install.md#install-a-prebuilt-binary-manually) | Identify your architecture and operating system, then download, install, and configure Ruyi yourself. | You can inspect each step. This method has the fewest external dependencies and is the most tolerant of errors.<br />It takes a few more steps. | Linux |
+| [Install a prebuilt binary manually](./install.md#install-a-prebuilt-binary-manually) | Identify your architecture and operating system, then download, install, and configure Ruyi yourself. | This method has the fewest external dependencies. You can check each step and correct mistakes as you go.<br />It takes a few more steps. | Linux |
 | [Install with Python packaging tools](./install.md#install-with-python-packaging-tools) | Use pipx with an existing Python installation. | Installation is straightforward.<br />Requires Python 3.11 or later. | Linux |
 | [Install with your system package manager](./install.md#install-with-your-system-package-manager) | Install the `ruyi` package from your distribution's repositories. | Installation is straightforward.<br />Availability depends on your distribution. | Debian, Fedora, openRuyi, Arch Linux, Gentoo |
 | [Use Ruyi with WSL2](./install.md#use-ruyi-on-windows-with-wsl2) | Run Ruyi on Windows through WSL2. | — | Windows |
@@ -88,7 +88,7 @@ Check your machine's architecture.
 uname -m
 ```
 
-Open the [Ruyi release page](https://github.com/ruyisdk/ruyi/releases/tag/0.53.0) and download the file that matches the result.
+On the [Ruyi releases page](https://github.com/ruyisdk/ruyi/releases), select the latest stable release and download the binary for your architecture.
 
 | Machine architecture | File to download |
 | --- | --- |
@@ -96,7 +96,7 @@ Open the [Ruyi release page](https://github.com/ruyisdk/ruyi/releases/tag/0.53.0
 | aarch64/arm64 | `ruyi-<version>.arm64` |
 | riscv64 | `ruyi-<version>.riscv64` |
 
-Replace `<version>` with the release number. We recommend using the latest available binary.
+Replace `<version>` with the release number.
 
 Go to the directory containing the downloaded file. This example uses Ruyi 0.53.0 for x86_64. If you downloaded a different version or architecture, replace the filename on the first line with the actual filename.
 
@@ -191,7 +191,7 @@ If your distribution provides a Ruyi package, you can install it with the system
 | Ubuntu LTS releases (including 26.04) and older releases | Unsupported | — | Use one of the other three Linux installation methods on this page |
 | Fedora 42 and later | Official | 0.52.0 | `sudo dnf install ruyi` |
 | openRuyi (Ruyi OS) | Official | Depends on the distribution repository | `sudo dnf install ruyi` |
-| Arch Linux | Community repositories (AUR, archlinuxcn) | 0.50.0 | Run `yay -S ruyi` or enable archlinuxcn and run `sudo pacman -Syu ruyi` |
+| Arch Linux | Community channels (AUR and archlinuxcn) | 0.55.0-1 (both, verified 2026-12-23) | Run `yay -S ruyi` or enable archlinuxcn and run `sudo pacman -Syu ruyi` |
 | Gentoo Linux | Overlay provided by RuyiSDK | Tracks ruyisdk-overlay | Add ruyisdk-overlay and run `sudo emerge --ask dev-util/ruyi` |
 
 **Distribution packages may lag behind upstream releases. Check the version available in the repository before installation and verify the installed version afterward.**
@@ -212,7 +212,7 @@ sudo pacman -Syu ruyi
 
 This command also upgrades your system. Do not refresh the package database and install Ruyi without a full system upgrade. Doing so can leave your system partially upgraded.
 
-AUR and Arch Linux CN are community channels. At the time of verification, both offered packages in the 0.52.0 series. Check each channel for available architectures and dependencies.
+On December 23, 2026, the [AUR package](https://aur.archlinux.org/packages/ruyi) and the [archlinuxcn repository](https://repo.archlinuxcn.org/x86_64/) both listed `ruyi` version `0.55.0-1`. Check your chosen channel for the current version, supported architectures, and dependencies.
 
 #### Gentoo Linux
 
@@ -417,7 +417,7 @@ If you want to change modes, run only the command for your preferred mode. Other
 
 | Mode | Behavior | Command |
 | --- | --- | --- |
-| local | Records usage data locally. You can upload it manually. | `ruyi telemetry local` |
+| local | Records usage data locally. You can upload it manually. Ruyi may also upload data automatically on the first interactive run or on a later run if it has a record of a previous upload and at least a week has passed since that upload. See [When uploads can occur](./maintenance.md#when-uploads-can-occur). | `ruyi telemetry local` |
 | on | Records usage data and uploads it periodically. | `ruyi telemetry consent` |
 | off | Stops further routine telemetry collection and uploads. Existing data remains on disk. | `ruyi telemetry optout` |
 

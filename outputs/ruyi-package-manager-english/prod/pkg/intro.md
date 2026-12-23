@@ -115,7 +115,7 @@ subcommands:
 | Update the package index | `ruyi update` |
 | Read all unread news items | `ruyi news read` |
 | Find packages by name | `ruyi list --name-contains <package-name-substring>`<br />Example: `ruyi list --name-contains gnu-upstream` |
-| Install a toolchain | `ruyi install  <toolchain-package-name>`<br />Example: `ruyi install gnu-upstream` |
+| Install a toolchain | `ruyi install <toolchain-package-name>`<br />Example: `ruyi install gnu-upstream` |
 | List available profiles | `ruyi list profiles` |
 | Create a development environment | `ruyi venv`<br />Example: `ruyi venv -t gnu-upstream generic ./ruyi-venv` |
 | Activate the environment (Bash/Zsh) | `ruyi-activate`<br />Example: `source ./ruyi-venv/bin/ruyi-activate` |

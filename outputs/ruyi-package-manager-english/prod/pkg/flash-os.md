@@ -162,58 +162,58 @@ Before you begin, verify the following points.
 
 1. **Identify the target storage.**
 
-2. List block devices before and after connecting the target medium.
+   - List block devices before and after connecting the target medium.
 
-```bash
-lsblk -o NAME,PATH,SIZE,MODEL,SERIAL,TYPE,MOUNTPOINTS
-```
+     ```bash
+     lsblk -o NAME,PATH,SIZE,MODEL,SERIAL,TYPE,MOUNTPOINTS
+     ```
 
-1. Compare the two lists to identify the new device. Verify its capacity, model, serial number (if available), and partitions. The `MOUNTPOINTS` column shows where each partition is mounted. See the [lsblk manual](https://man7.org/linux/man-pages/man8/lsblk.8.html).
+   - Compare the two lists to identify the new device. Verify its capacity, model, serial number (if available), and partitions. The `MOUNTPOINTS` column shows where each partition is mounted. See the [lsblk manual](https://man7.org/linux/man-pages/man8/lsblk.8.html).
 
-2. Stop and recheck the device if the target or any of its partitions is mounted at `/`, `/boot`, `/home`, or another host system directory, or if the host uses it for swap.
+   - Stop and recheck the device if the target or any of its partitions is mounted at `/`, `/boot`, `/home`, or another host system directory, or if the host uses it for swap.
 
-3. **Unmount any mounted partitions on the target medium.**
+2. **Unmount any mounted partitions on the target medium.**
 
-4. Close any programs using the medium. Use the host's disk management utility to unmount the partitions on the target medium. Leave the medium connected.
+   - Close any programs using the medium. Use the host's disk management utility to unmount the partitions on the target medium. Leave the medium connected.
 
-5. Check the mount points again. Never unmount system partitions in use by the host just to pass this check.
+   - Check the mount points again. Never unmount system partitions in use by the host just to pass this check.
 
-6. **Start the Ruyi wizard.**
+3. **Start the Ruyi wizard.**
 
-```bash
-ruyi device provision
-```
+   ```bash
+   ruyi device provision
+   ```
 
-1. Select the following entries from the menus shown.
+   - Select the following entries from the menus shown.
 
-```text
-<target device>
-→ <matching hardware variant>
-→ <system configuration>
-→ <image version, only if needed>
-```
+     ```text
+     <target device>
+     → <matching hardware variant>
+     → <system configuration>
+     → <image version, only if needed>
+     ```
 
-1. The entries in angle brackets are placeholders. Select the corresponding menu items without typing the placeholders.
+   - The entries in angle brackets are placeholders. Select the corresponding menu items without typing the placeholders.
 
-2. **Confirm the image download and extraction.**
+4. **Confirm the image download and extraction.**
 
-3. Review the image packages listed by the wizard. Confirm and wait for Ruyi to prepare the resources.
+   - Review the image packages listed by the wizard. Confirm and wait for Ruyi to prepare the resources.
 
-4. **Enter the actual target path.**
+5. **Enter the actual target path.**
 
-5. The wizard tells you whether it needs an entire disk or a specific partition. Enter the absolute path you just verified.
+   - The wizard tells you whether it needs an entire disk or a specific partition. Enter the absolute path you just verified.
 
-```text
-<actual absolute path to the target block device>
-```
+     ```text
+     <actual absolute path to the target block device>
+     ```
 
-1. Whole-disk and partition paths are not interchangeable. If you disconnected and reconnected the medium, check the path again before entering it.
+   - Whole-disk and partition paths are not interchangeable. If you disconnected and reconnected the medium, check the path again before entering it.
 
-2. **Review the final operations and start writing.**
+6. **Review the final operations and start writing.**
 
-3. Verify the image file and destination path displayed by the wizard. Confirm flashing only when you are certain the destination is the medium you intend to overwrite.
+   - Verify the image file and destination path displayed by the wizard. Confirm flashing only when you are certain the destination is the medium you intend to overwrite.
 
-4. Ruyi uses `dd` to write the image. Do not disconnect the medium or start another write operation while `dd` is running. If an error occurs, investigate the cause before retrying.
+   - Ruyi uses `dd` to write the image. Do not disconnect the medium or start another write operation while `dd` is running. If an error occurs, investigate the cause before retrying.
 
 ### Example: Milk-V Duo
 
@@ -284,49 +284,49 @@ To avoid flashing the wrong device, connect only the `fastboot` device you inten
 
 1. **Prepare and connect the device.**
 
-2. Configure USB permissions in advance. Follow the device vendor's instructions to enter flashing mode and connect to the host.
+   - Configure USB permissions in advance. Follow the device vendor's instructions to enter flashing mode and connect to the host.
 
-3. **Check that fastboot detects the target.**
+2. **Check that fastboot detects the target.**
 
-```bash
-fastboot devices
-```
+   ```bash
+   fastboot devices
+   ```
 
-1. Verify that the output lists the target device's identifier. Stop if the output is empty, you see a permission error, or you cannot identify the device. Resolve the problem before proceeding.
+   - Verify that the output lists the target device's identifier. Stop if the output is empty, you see a permission error, or you cannot identify the device. Resolve the problem before proceeding.
 
-2. A device can appear in the output of `lsusb` even when `fastboot` cannot access it.
+   - A device can appear in the output of `lsusb` even when `fastboot` cannot access it.
 
 3. **Run the installation wizard and select a configuration.**
 
-```bash
-ruyi device provision
-```
+   ```bash
+   ruyi device provision
+   ```
 
-1. Select the device, variant, and system configuration that match your hardware. If you customize versions, check that the system image and bootloader match.
+   - Select the device, variant, and system configuration that match your hardware. If you customize versions, check that the system image and bootloader match.
 
-2. **Confirm the download and review the planned operations.**
+4. **Confirm the download and review the planned operations.**
 
-3. Wait for the wizard to prepare the images, then read the final list of operations. The device-specific procedure determines which partitions to write and whether to load images temporarily or reboot.
+   - Wait for the wizard to prepare the images, then read the final list of operations. The device-specific procedure determines which partitions to write and whether to load images temporarily or reboot.
 
-4. The `fastboot` example on this page does not require a host disk path.
+   - The `fastboot` example on this page does not require a host disk path.
 
 5. **Confirm device detection.**
 
-6. Once you confirm the operations, Ruyi checks the required tools and asks you to verify that `fastboot` detects the device.
+   - Once you confirm the operations, Ruyi checks the required tools and asks you to verify that `fastboot` detects the device.
 
-7. At this point, you can run the following command again in another terminal.
+   - At this point, you can run the following command again in another terminal.
 
-```bash
-fastboot devices
-```
+     ```bash
+     fastboot devices
+     ```
 
-1. Return to the wizard and proceed only after confirming that the target is accessible. If detection fails, exit and resolve connection or permission issues.
+   - Return to the wizard and proceed only after confirming that the target is accessible. If detection fails, exit and resolve connection or permission issues.
 
-2. **Wait for all stages to finish.**
+6. **Wait for all stages to finish.**
 
-3. Ruyi runs `fastboot` to write the images. Keep the device powered on and connected over USB. Do not send flashing commands from another terminal during this process.
+   - Ruyi runs `fastboot` to write the images. Keep the device powered on and connected over USB. Do not send flashing commands from another terminal during this process.
 
-4. Some device procedures include a reboot or reconnection between stages.
+   - Some device procedures include a reboot or reconnection between stages.
 
 ### Example: LicheePi 4A
 

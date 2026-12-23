@@ -1,6 +1,6 @@
 # Ruyi Package Manager 英译术语表
 
-这份对照表供译稿校对使用，仅覆盖 [PR #154](https://github.com/ruyisdk/docs/pull/154) 的八篇指南。中文底稿取自 [restructure-zh 的 088dbbf](https://github.com/ruyisdk/docs/tree/088dbbfc94adaf5ebad5bfc687a75cbb4da0368e/prod/pkg)，与本地 `ea8a354` 中的八篇正文一致。
+这份对照表供译稿校对使用，仅覆盖 [PR #154](https://github.com/ruyisdk/docs/pull/154) 的八篇指南。中文底稿取自 [restructure-zh 的 088dbbf](https://github.com/ruyisdk/docs/tree/088dbbfc94adaf5ebad5bfc687a75cbb4da0368e/prod/pkg)。
 
 ## 软件包与软件源
 
@@ -54,5 +54,5 @@
 ## 校对备注
 
 - [简介](./prod/pkg/intro.md)中的 `ruyi -h` 和 `ruyi list -h` 已与 [Ruyi 0.53.0 官方发行包](https://pypi.org/project/ruyi/0.53.0/)的英文实测输出逐行核对，内容、缩进和换行均一致。核对环境为 Ubuntu 24.04，`LC_ALL=C.UTF-8`，`LANGUAGE=en`，`COLUMNS=100`。
-- [安装指南](./prod/pkg/install.md)的 Arch Linux 概览表沿用原稿的 0.50.0，后文核对记录为 0.52.0 系列。发布前建议与中文原稿维护者确认。
+- [安装指南](./prod/pkg/install.md)中的 Arch Linux 版本已按 2026-12-23 的 [AUR 记录](https://aur.archlinux.org/rpc/v5/info/ruyi)和 [archlinuxcn 软件包索引](https://repo.archlinuxcn.org/x86_64/archlinuxcn.db)统一为 `0.55.0-1`。这是打包版本，命令帮助示例仍以 Ruyi 0.53.0 为准。
 - 译稿沿用中文原稿的版本范围和示例。遥测行为对应 Ruyi 0.53.0。
